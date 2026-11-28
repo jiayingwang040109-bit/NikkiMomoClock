@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LittleDeliveryFocus.MainPage"
+             Shell.NavBarIsVisible="False"
+             x:Name="RootPage"
+             BackgroundColor="#F6BCC0">
+    <Grid RowDefinitions="Auto,*" Padding="24,18">
+        <Grid ColumnDefinitions="Auto,*,Auto" VerticalOptions="Center">
+            <Button Text="☰" Clicked="OnHistoryClicked"
+                    WidthRequest="42" HeightRequest="42" CornerRadius="21"
+                    Padding="0" FontSize="20" FontAttributes="Bold"
+                    BackgroundColor="#FBCB67" TextColor="#2A2630"
+                    SemanticProperties.Description="打开专注历史"/>
+            <Label Grid.Column="1" Text="暖暖陪你游" FontSize="22" FontAttributes="Bold"
+                   TextColor="White" HorizontalTextAlignment="Center"
+                   VerticalTextAlignment="Center"/>
+            <HorizontalStackLayout Grid.Column="2" Spacing="8" VerticalOptions="Center">
+                <Label x:Name="ThemeLabel" Text="西西亚" FontSize="13" FontAttributes="Bold"
+                       TextColor="White" VerticalTextAlignment="Center"/>
+                <Switch x:Name="ThemeSwitch" Toggled="OnThemeToggled"
+                        OnColor="#FBCB67" ThumbColor="#FFFFFF"/>
+            </HorizontalStackLayout>
+        </Grid>
+
+        <ScrollView Grid.Row="1" Margin="0,14,0,0">
+            <Grid x:Name="MainGrid" MaximumWidthRequest="980"
+                  HorizontalOptions="Center"
+                  ColumnDefinitions="*,320" ColumnSpacing="18">
+                <Grid RowDefinitions="Auto,Auto,Auto" RowSpacing="14">
+                    <Border Padding="18" BackgroundColor="#FBCB67" StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="24"/></Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="12">
+                            <VerticalStackLayout Spacing="7" VerticalOptions="Center">
+                                <Label Text="今天的暖喵事件" FontSize="19" FontAttributes="Bold" TextColor="#2A2630"/>
+                                <Label Text="选一个事件，也可以给它起一个专属名字" FontSize="12" TextColor="#8A7E80"/>
+                            </VerticalStackLayout>
+                            <Image Grid.Column="1" Source="complete_2.png" HeightRequest="105" WidthRequest="105" Aspect="AspectFit"/>
+                        </Grid>
+                    </Border>
+
+                    <Grid x:Name="EventGrid" Grid.Row="1" ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto"
+                          ColumnSpacing="10" RowSpacing="10"/>
+
+                    <Border Grid.Row="2" Padding="16" BackgroundColor="#FBCB67" StrokeThickness="0">
+                        <Border.StrokeShape><RoundRectangle CornerRadius="22"/></Border.StrokeShape>
+                        <Grid RowDefinitions="Auto,Auto" ColumnDefinitions="*,*,*" ColumnSpacing="12" RowSpacing="12">
+                            <VerticalStackLayout Spacing="6">
+                                <Label Text="事件名称" FontSize="12" TextColor="#786F70"/>
+                                <Entry x:Name="EventNameEntry" Text="努力学习" TextColor="#2A2630"
+                                       BackgroundColor="#FBCB67" HeightRequest="44"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" Spacing="6">
+                                <Label Text="休息间隔（分钟）" FontSize="12" TextColor="#786F70"/>
+                                <Entry x:Name="RestEntry" Text="25" Keyboard="Numeric" TextColor="#2A2630"
+                                       BackgroundColor="#FBCB67" HeightRequest="44"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" Spacing="6">
+                                <Label Text="休息时长（分钟）" FontSize="12" TextColor="#786F70"/>
+                                <Entry x:Name="RestDurationEntry" Text="5" Keyboard="Numeric" TextColor="#2A2630"
+                                       BackgroundColor="#FBCB67" HeightRequest="44"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Border x:Name="TimerCard" Grid.Column="1" Padding="20" VerticalOptions="Start"
+                        BackgroundColor="#FBCB67" StrokeThickness="0">
+                    <Border.StrokeShape><RoundRectangle CornerRadius="26"/></Border.StrokeShape>
+                    <Grid RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+                        <Label Text="本次专注" FontSize="12" FontAttributes="Bold" TextColor="#FFF4F5"
+                               CharacterSpacing="1"/>
+                        <Image x:Name="FocusImage" Grid.Row="1" Source="event5.png"
+                               HeightRequest="235" WidthRequest="260" Aspect="AspectFit"
+                               HorizontalOptions="Center" Margin="0,4"/>
+                        <HorizontalStackLayout Grid.Row="2" HorizontalOptions="Center" Spacing="12">
+                            <Label Text="时长（分钟）" TextColor="#FFF4F5" FontSize="12"
+                                   VerticalTextAlignment="Center"/>
+                            <Entry x:Name="DurationEntry" Text="25" WidthRequest="82"
+                                   Keyboard="Numeric" HorizontalTextAlignment="Center"
+                                   TextColor="#2A2630" BackgroundColor="#FBCB67" HeightRequest="42"/>
+                        </HorizontalStackLayout>
+                        <ProgressBar x:Name="TaskProgress" Grid.Row="3" Progress="0"
+                                     ProgressColor="#FBCB67" BackgroundColor="#EFB7BC"
+                                     HeightRequest="6" Margin="0,8"/>
+                        <Button Grid.Row="4" Text="开始专注" Clicked="OnStartClicked"
+                                BackgroundColor="#FBCB67" TextColor="#2A2630"
+                                FontSize="16" FontAttributes="Bold" CornerRadius="20"
+                                HeightRequest="48"/>
+                    </Grid>
+                </Border>
+            </Grid>
+        </ScrollView>
+    </Grid>
+</ContentPage>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LittleDeliveryFocus.FocusPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#F6BCC0">
+    <Grid>
+        <Grid RowDefinitions="Auto,*,Auto" Padding="24,18">
+            <Grid ColumnDefinitions="Auto,*">
+                <Button Text="‹ 返回" Clicked="OnBackClicked"
+                        BackgroundColor="#FFFFFF" TextColor="#D98A94"
+                        BorderWidth="0" CornerRadius="18"
+                        HeightRequest="38" Padding="16,0"/>
+                <Label Grid.Column="1" Text="暖喵专注中" FontSize="17" FontAttributes="Bold"
+                       TextColor="White" HorizontalTextAlignment="Center"
+                       VerticalTextAlignment="Center"/>
+            </Grid>
+
+            <Border Grid.Row="1" Padding="18" Margin="0,18"
+                    BackgroundColor="#FBCB67" StrokeThickness="0"
+                    MaximumWidthRequest="760" HorizontalOptions="Center"
+                    VerticalOptions="Fill">
+                <Border.StrokeShape><RoundRectangle CornerRadius="30"/></Border.StrokeShape>
+                <Grid RowDefinitions="Auto,*,Auto,Auto,Auto">
+                    <Label x:Name="EventTitleLabel" Text="努力学习"
+                           FontSize="21" FontAttributes="Bold" TextColor="#2A2630"
+                           HorizontalTextAlignment="Center"/>
+                    <Label x:Name="MessageLabel" Text="快和暖暖一起去上课吧"
+                           Grid.Row="0" FontSize="12" TextColor="#A68F92"
+                           HorizontalTextAlignment="Center" Margin="0,34,0,0"/>
+                    <Grid x:Name="EventTrack" Grid.Row="1" HeightRequest="180" Margin="20,16">
+                        <ProgressBar x:Name="ProgressLine" Progress="0"
+                                     ProgressColor="#FBCB67" BackgroundColor="#F4DDDF"
+                                     HeightRequest="8" Margin="36,0"
+                                     VerticalOptions="Center"/>
+                        <Border x:Name="TrackImageFrame"
+                                WidthRequest="82" HeightRequest="82"
+                                HorizontalOptions="Start" VerticalOptions="Center"
+                                Padding="4" BackgroundColor="#FFF4F5" StrokeThickness="1"
+                                Stroke="#FBCB67">
+                            <Border.StrokeShape><RoundRectangle CornerRadius="41"/></Border.StrokeShape>
+                            <Image x:Name="StateImage" Source="complete_2.png"
+                                   Aspect="AspectFit"/>
+                        </Border>
+                    </Grid>
+                    <Label x:Name="ClockLabel" Grid.Row="2" Text="25:00"
+                           FontSize="58" FontAttributes="Bold" TextColor="#D98A94"
+                           HorizontalTextAlignment="Center" CharacterSpacing="-2"/>
+                    <ProgressBar x:Name="TaskProgress" Grid.Row="3" Progress="0"
+                                 ProgressColor="#FBCB67" BackgroundColor="#F4DDDF"
+                                 HeightRequest="7" Margin="18,14,18,12"/>
+                    <Button x:Name="StateButton" Grid.Row="4" Text="暂停专注"
+                            Clicked="OnStartClicked" BackgroundColor="#FBCB67"
+                            TextColor="White" FontSize="15" FontAttributes="Bold"
+                            CornerRadius="22" HeightRequest="48"
+                            MaximumWidthRequest="360"/>
+                </Grid>
+            </Border>
+
+            <Label Grid.Row="2" x:Name="StateLabel" Text="正在专注"
+                   FontSize="13" TextColor="White" HorizontalTextAlignment="Center"
+                   Margin="0,0,0,4"/>
+        </Grid>
+        <AbsoluteLayout x:Name="PetalOverlay" InputTransparent="True" IsVisible="False"/>
+    </Grid>
+</ContentPage>
